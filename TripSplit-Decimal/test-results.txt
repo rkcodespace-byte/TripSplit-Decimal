@@ -1,0 +1,33 @@
+32 logic checks passed (1,500 generated ledgers + 250 independent exact comparisons).
+1. PASS Decimal addition is exact
+2. PASS Decimal multiplication is exact
+3. PASS Half-up conversion at midpoint
+4. PASS Below midpoint conversion
+5. PASS Two decimal output
+6. PASS Negative expense rejected
+7. PASS Sub-paisa expense rejected
+8. PASS JPY fractional rejected
+9. PASS Zero rate rejected
+10. PASS Excessive rate precision rejected
+11. PASS Equal split with deterministic paisa tie
+12. PASS Weighted split exact
+13. PASS Percentage split exact
+14. PASS Percentages must total 100
+15. PASS Zero weight rejected
+16. PASS No beneficiaries rejected
+17. PASS Duplicate beneficiary rejected
+18. PASS Zero amount produces zero shares
+19. PASS Single paisa conserved
+20. PASS FX expense validates
+21. PASS Payer excluded from share
+22. PASS Duplicate ID blocked
+23. PASS Zero-sum expense ledger
+24. PASS Partial payment validation
+25. PASS Overpayment blocked
+26. PASS Partial payment zero-sum and residual
+27. PASS Greedy gap example 4 vs 3
+28. PASS Empty balances return empty plans
+29. PASS Exact search skips above 10 nonzero
+30. PASS Exact search accepts 10 nonzero
+31. PASS 1,500 generated FX / weighted trip ledgers and partial payments reconcile
+32. PASS 250 exact results agree with independent exhaustive pair search

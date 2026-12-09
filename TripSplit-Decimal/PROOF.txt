@@ -1,0 +1,37 @@
+TRIPSPLIT — ROUNDING AND OPTIMAL SETTLEMENT PROOF
+=================================================
+
+1. DECIMAL AND FOREIGN EXCHANGE
+An exact Decimal value is represented as c / 10^s, where c is a signed arbitrary-precision integer (BigInt) and s is a nonnegative integer scale. Addition/subtraction align scales; multiplication multiplies coefficients and adds scales. Neither operation loses digits. A foreign expense of amount F at the date-specific rate R (INR per source unit) has exact converted value F*R. Round that value once to two decimals, half-up, and call the resulting whole number of paise A. Both the payer's credit and the beneficiary allocation are based on this same A. This matters: independently converting each participant's share could introduce rounding discrepancies.
+
+2. SHARE ALLOCATION
+For m distinct selected beneficiaries with positive decimal weights w_1,...,w_m, scale them to positive integers without altering their ratios. Let W = sum(w_i). Equal split uses equal weights; percentages use weights summing to 100.00%.
+
+Exact share (in paise): q_i = A*w_i/W.
+Then sum(q_i) = A*sum(w_i)/W = A.
+Write f_i = floor(q_i) and r_i = A*w_i mod W. The fractional portion of q_i is r_i/W, in [0,1).
+Leftover L = A - sum(f_i) = sum(r_i/W).
+Since A and the floors are integers, L is an integer, and 0 <= L < m.
+Sort beneficiaries by descending r_i, ties lowest participant ID first. Add one paisa to exactly the first L beneficiaries. Let final share a_i = f_i + indicator(i receives an extra paisa).
+Therefore sum(a_i) = sum(f_i) + L = A.
+All shares are nonnegative whole paise. Their displayed values have two decimals. If A=0, all shares and L are zero. No rounding breaks reconciliation. The same construction applies to weighted and percentage splits.
+
+3. ZERO-SUM INVARIANT INCLUDING PARTIAL PAYMENTS
+For person i, define P_i = total converted expense amounts paid, S_i = total assigned shares, U_i = actual settlement payments sent, V_i = actual settlement payments received. Net B_i = P_i - S_i + U_i - V_i.
+Each expense contributes A to exactly one payer's P and exactly A to the sum of S by Section 2. Each recorded payment X contributes X to one person's U and exactly X to another person's V. Thus sum(P_i)=sum(S_i), sum(U_i)=sum(V_i), and
+sum(B_i) = sum(P_i)-sum(S_i)+sum(U_i)-sum(V_i) = 0.
+This is true for every valid expense and payment ledger, including empty ledgers, zero expenses, excluded payers, partial payments and edits/removals, because every surviving record satisfies the same equalities. Decimal arithmetic and whole-paisa amounts preserve the equality exactly rather than approximately.
+
+4. GREEDY SETTLEMENT
+Repeatedly choose the debtor with largest remaining absolute debt and creditor with largest remaining credit. Transfer the smaller amount. This clears at least one nonzero balance per transaction, and the last transfer clears two. For n>0 nonzero balances, at most n-1 transfers suffice. For n=0 there are none. Greedy is not guaranteed globally optimal.
+
+5. EXACT MINIMUM
+Let n be the number of nonzero net balances. A settlement graph has one vertex per such participant and an edge for each proposed transfer. Every connected component must have zero total original net: all transfers stay within the component, and each participant ends at zero. A connected component of k vertices needs at least k-1 edges. If a solution has c components it therefore uses at least n-c transfers. Let g be the maximum possible number of disjoint nonempty zero-sum groups partitioning all n participants. Since c<=g, every solution uses at least n-g transfers. This lower bound also holds if a solution uses zero-balance participants as intermediaries: extra vertices cannot reduce the edge lower bound for a component, and components with no nonzero balances can be discarded.
+
+The exact algorithm precomputes the Decimal sum for every bitmask subset. For a remaining zero-sum mask M, pick its lowest set bit and enumerate all zero-sum submasks T containing that bit. The recurrence is G(0)=0 and G(M)=max_T(1+G(M\T)). Every zero-sum partition contains exactly one group with the chosen bit, so this enumerates all possibilities without missing any partition. Memoization records the maximum g and reconstructs its groups. Greedy within each group uses at most k-1 transfers, giving at most sum(k-1)=n-g. The lower and upper bounds coincide: the returned plan is optimal. Limit: n<=10, since subset enumeration grows exponentially. Larger groups use greedy without claiming an exact minimum.
+
+6. DEMONSTRABLE GAP
+Balances: Asha +10.00, Ben +8.00, Chitra -8.00, Dev -5.00, Eva -5.00 INR.
+Greedy: Chitra->Asha 8; Dev->Ben 5; Eva->Ben 3; Eva->Asha 2. Four transfers.
+Optimal: Chitra->Ben 8; Dev->Asha 5; Eva->Asha 5. Three transfers.
+Gap = 1 transfer. Three is optimal by the partition {Ben,Chitra} and {Asha,Dev,Eva}. The five participants cannot form three nonempty zero-sum groups because each group needs at least two nonzero members, so g=2 and minimum=5-2=3.

@@ -1,0 +1,51 @@
+50 browser checks passed
+01 PASS Startup succeeded
+02 PASS Empty name rejected
+03 PASS Expense before participants rejected
+04 PASS Sample total INR 6000
+05 PASS Sample original balances
+06 PASS headerAddExpense works
+07 PASS listAddExpense works
+08 PASS Add expense button visible
+09 PASS Select all
+10 PASS Select none
+11 PASS Missing historical rate blocked
+12 PASS Dated rate saved
+13 PASS Rate and conversion preview
+14 PASS FX expense saved
+15 PASS Weighted exact shares
+16 PASS Zero net after FX
+17 PASS Rate snapshot stable
+18 PASS Editing restores FX and weights
+19 PASS Invalid percentage rejected
+20 PASS One paisa split accepted
+21 PASS Duplicate ID rejected
+22 PASS Zero amount accepted
+23 PASS Negative rejected
+24 PASS Empty beneficiaries rejected
+25 PASS Settlement button pre-fills payment
+26 PASS Partial payment saved
+27 PASS Partial payment adjusts residual
+28 PASS Zero net after partial payment
+29 PASS Overpayment rejected
+30 PASS Expense edit preserves payment ledger
+31 PASS Cancel payment delete
+32 PASS Remove payment record
+33 PASS Delete expense
+34 PASS Referenced participant protected
+35 PASS Add participant
+36 PASS Edit participant
+37 PASS Delete unused participant
+38 PASS Search
+39 PASS Category filter
+40 PASS CSV fallback available
+41 PASS CSV includes currency and payment fields
+42 PASS PDF preview displays expense and optimizer
+43 PASS Print action called
+44 PASS Greedy vs exact gap demonstrated
+45 PASS Exact plan shown
+46 PASS Greedy plan switch
+47 PASS Full payment reduces transfer count
+48 PASS Mobile layout fits viewport
+49 PASS Reset clears records
+50 PASS No uncaught JS errors
